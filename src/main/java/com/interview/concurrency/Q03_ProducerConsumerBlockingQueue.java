@@ -48,8 +48,10 @@ public final class Q03_ProducerConsumerBlockingQueue {
             }
         };
 
-        var p = Thread.ofPlatform().start(producer);
-        var c = Thread.ofPlatform().start(consumer);
+        Thread p = new Thread(producer);
+        Thread c = new Thread(consumer);
+        p.start();
+        c.start();
         p.join();
         c.join();
     }

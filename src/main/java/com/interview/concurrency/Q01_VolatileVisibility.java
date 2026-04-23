@@ -39,8 +39,10 @@ public final class Q01_VolatileVisibility {
                 counter.incrementAndGet();
             }
         };
-        Thread t1 = Thread.ofPlatform().start(inc);
-        Thread t2 = Thread.ofPlatform().start(inc);
+        Thread t1 = new Thread(inc);
+        Thread t2 = new Thread(inc);
+        t1.start();
+        t2.start();
         t1.join();
         t2.join();
         if (counter.get() != 20_000) {

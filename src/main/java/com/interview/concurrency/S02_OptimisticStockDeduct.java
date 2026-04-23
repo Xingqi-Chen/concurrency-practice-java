@@ -48,8 +48,10 @@ public final class S02_OptimisticStockDeduct {
                 stock.tryDeduct(1);
             }
         };
-        Thread t1 = Thread.ofPlatform().start(hammer);
-        Thread t2 = Thread.ofPlatform().start(hammer);
+        Thread t1 = new Thread(hammer);
+        Thread t2 = new Thread(hammer);
+        t1.start();
+        t2.start();
         t1.join();
         t2.join();
         if (stock.snapshot().quantity() != 0) {

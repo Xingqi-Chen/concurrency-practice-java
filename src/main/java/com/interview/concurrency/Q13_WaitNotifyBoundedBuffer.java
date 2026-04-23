@@ -51,16 +51,16 @@ public final class Q13_WaitNotifyBoundedBuffer {
 
     public static void main(String[] args) throws InterruptedException {
         Q13_WaitNotifyBoundedBuffer q = new Q13_WaitNotifyBoundedBuffer(2);
-        Thread producer =
-                Thread.ofPlatform().start(() -> {
-                    try {
-                        for (int i = 0; i < 5; i++) {
-                            q.put(i);
-                        }
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                });
+        Thread producer = new Thread(() -> {
+            try {
+                for (int i = 0; i < 5; i++) {
+                    q.put(i);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        producer.start();
         int sum = 0;
         for (int i = 0; i < 5; i++) {
             sum += q.take();
